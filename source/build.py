@@ -186,7 +186,7 @@ def index():
     b0 = BOOKS[0]
     shelf = []
     for i, b in enumerate(BOOKS):
-        open_ = (f'<a class="pill" href="{b["read"]}" target="_blank" rel="noopener">+ Open book +</a>' if b["read"]
+        open_ = (f'<a class="pill read-pulse" href="{b["read"]}" target="_blank" rel="noopener">+ Open book +</a>' if b["read"]
                  else f'<a class="pill" href="{soon(root)}">+ In preparation +</a>')
         shelf.append(f'<div class="sb" data-i="{i}" tabindex="0" role="group" aria-label="{e(b["title"])}">{spine(b)}'
                      f'<div class="fr">{cover(b, root)}</div><div class="acts"><a class="pill" href="{href(b, root)}">+ Book details +</a>'
@@ -208,7 +208,7 @@ def index():
   <div class="cap mono">
     <span><span aria-hidden="true">[&#9656;]</span> <span class="nm">{e(b0["title"])}</span><span class="count">1 of {len(BOOKS)}</span></span>
     <span class="acts"><a href="#" data-step="-1" aria-label="Previous book">[&larr;]</a><a href="#" data-step="1" aria-label="Next book">[&rarr;]</a>
-      <a class="open" href="{b0["read"]}" target="_blank" rel="noopener">Open book [+]</a><a class="det" href="{href(b0, root)}">View details [+]</a></span>
+      <a class="open read-pulse" href="{b0["read"]}" target="_blank" rel="noopener">Open book [+]</a><a class="det" href="{href(b0, root)}">View details [+]</a></span>
   </div>
 </div>
 
@@ -279,7 +279,7 @@ def book_page(i, b):
     root = "../../"
     st = b["stats"]
     if b["status"] == "online":
-        rows = (f'<a href="{b["read"]}" target="_blank" rel="noopener">Read online<span class="k">in the browser &#8599;</span></a>'
+        rows = (f'<a class="read-pulse" href="{b["read"]}" target="_blank" rel="noopener">Read online<span class="k">in the browser &#8599;</span></a>'
                 f'<a href="{b["pdf"]}" target="_blank" rel="noopener">PDF<span class="k">{st["pages"]} pages &#8599;</span></a>'
                 f'<a href="{b["site"]}" target="_blank" rel="noopener">Slide decks, code and study kit<span class="k">{st["decks"]} decks &#8599;</span></a>'
                 f'<a href="{b["repo"]}" target="_blank" rel="noopener">Source<span class="k">GitHub &#8599;</span></a>')

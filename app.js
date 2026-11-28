@@ -87,7 +87,7 @@
       $('.cap .nm').textContent = b.title;
       $('.cap .count').textContent = `${cur + 1} of ${BOOKS.length}`;
       const open = $('.cap .open'), det = $('.cap .det');
-      open.href = b.read || b.soon; open.classList.toggle('off', !b.read);
+      open.href = b.read || b.soon; open.classList.toggle('off', !b.read); open.classList.toggle('read-pulse', !!b.read);
       open.innerHTML = b.read ? 'Open book [+]' : 'In preparation [+]';
       if (b.read) { open.target = '_blank'; open.rel = 'noopener' } else { open.removeAttribute('target') }
       det.href = b.href;

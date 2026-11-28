@@ -279,3 +279,23 @@ body.light .shade { background: radial-gradient(ellipse at 50% 55%, transparent 
 /* the disclaimer card and note take the book's colours */
 body.themed { --accent: var(--ink); --accent-fg: var(--tint); --bg: var(--tint) }
 body.light { --accent: var(--cloth); --accent-fg: var(--paper) }
+
+/* "Read online": a gentle pulse inviting the reader into the book (stops on hover; none for reduced motion) */
+.read-pulse { animation: read-pulse 2.4s ease-out infinite; border-radius: 6px }
+.read-pulse:hover, .read-pulse:focus-visible { animation: none }
+.rows a.read-pulse { border-radius: 4px; background: color-mix(in srgb, var(--cloth) 9%, transparent) }
+.cap .acts a.read-pulse { border-radius: 4px }
+@keyframes read-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc, var(--ink)) 50%, transparent) }
+  10% { background-color: color-mix(in srgb, var(--acc, var(--ink)) 14%, transparent) }
+  30% { background-color: transparent }
+  70% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--acc, var(--ink)) 0%, transparent) }
+  100% { box-shadow: 0 0 0 0 transparent }
+}
+@media (prefers-reduced-motion: reduce) { .read-pulse { animation: none } }
+
+/* readability: dimmed labels kept at 4.5:1 or more */
+.word b, .keys, .count { opacity: .85 }
+body.themed .keys, body.themed .count { opacity: .85 }
+.tk sup { opacity: 1 }
+.bkc p { opacity: 1 }
