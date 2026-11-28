@@ -53,6 +53,21 @@ def motif_svg(b):
     (OUT / "art" / f"{b['slug']}-motif.svg").write_text("".join(parts))
 
 
+def wash(b):
+    """site/art/<slug>-wash.jpg: the stage backdrop faded into the book's paper colour (the light book page)."""
+    from PIL import Image, ImageEnhance, ImageFilter
+    im = Image.open(OUT / "art" / f"{b['slug']}-stage.jpg").convert("RGB").resize((1600, 1000), Image.LANCZOS)
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.15)).enhance(1.2).filter(ImageFilter.GaussianBlur(1.2))
+    paper = Image.new("RGB", im.size, b["colors"]["paper"])
+    Image.blend(paper, im, .2).save(OUT / "art" / f"{b['slug']}-wash.jpg", quality=80, optimize=True, progressive=True)
+
+
+def light_style(b, root):
+    c = b["colors"]
+    return (f'--cloth:{c["cloth"]};--foil:{c["ink"]};--ink:{c["text"]};--acc:{c["accent"]};--paper:{c["paper"]};'
+            f'--tint:{c["paper"]};--wash:url({root}art/{b["slug"]}-wash.jpg)')
+
+
 def style(b, root=None):
     c = b["colors"]
     m = f';--motif:url({root}art/{b["slug"]}-motif.svg)' if root else ""
@@ -276,7 +291,7 @@ def book_page(i, b):
     stats = f'{st["chapters"]} chapters &middot; {st["appendices"]} appendices' + (f' &middot; {st["pages"]} pages' if st["pages"] else "")
     desc = " ".join(p for p in b["blurb"])
     body = f"""{head(f'{b["title"]} — {TITLE}', b["subtitle"], root, img=b["slug"])}
-<body class="book-page themed" data-page="book" data-cur="{i}" data-root="{root}" style="{style(b, root)}">
+<body class="book-page themed light" data-page="book" data-cur="{i}" data-root="{root}" style="{light_style(b, root)}">
 {MARK}
 {topbar(root, '<span class="lbl">[ ' + ('Online' if b["status"] == "online" else 'In preparation') + ' ]</span>', f'<a class="lbl" href="{root}">&larr; [Esc] to home</a>')}
 <main>
@@ -355,6 +370,7 @@ def main():
     (OUT / "art").mkdir(exist_ok=True)
     for b in BOOKS:
         motif_svg(b)
+        wash(b)
     for f in WEB.iterdir():
         shutil.copy2(f, OUT / f.name)
     index()

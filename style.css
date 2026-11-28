@@ -252,3 +252,26 @@ section.inside { padding: 80px var(--gut) 20px; color: var(--ink) }
   .chap .no { font-size: 40px }
   .inside .ph { grid-template-columns: 1fr }
 }
+
+/* ---------------- light book page: dark text on a wash of the book's stage ---------------- */
+body.light { background: var(--paper) var(--wash) center / cover fixed no-repeat; color: var(--ink);
+  --rule: color-mix(in srgb, var(--ink) 18%, transparent); --dim: color-mix(in srgb, var(--ink) 62%, var(--paper)) }
+body.light::before { display: none }
+body.light .lbl, body.light .cap, body.light .topnav a, body.light .word { color: var(--ink) }
+body.light .lbl { opacity: .8 }
+body.light .topbar { border-bottom-color: var(--ink) }
+body.light .tk { color: color-mix(in srgb, var(--ink) 40%, var(--paper)) }
+body.light .tk.on, body.light .tk:hover { color: var(--ink) }
+body.light .info h1, body.light .inside .ph h2, body.light .inside .ih h2, body.light .chap h3 { color: var(--cloth) }
+body.light .info .after, body.light .chap .cs, body.light .info .subt { color: var(--acc) }
+body.light .info .desc p, body.light .rows a, body.light .chap .ld { color: var(--ink) }
+body.light .chap .no, body.light .inside .apps li b, body.light .info .parts li::before { color: var(--acc) }
+body.light .inside .ph { border-top-color: var(--cloth) }
+body.light .pill.ink { color: color-mix(in srgb, var(--foil) 30%, #fff); background: var(--cloth); border-color: var(--cloth) }
+body.light .pill.ink:hover { background: color-mix(in srgb, var(--cloth) 80%, #000) }
+body.light .rows a:hover { background: color-mix(in srgb, var(--cloth) 7%, transparent) }
+body.light ::selection { background: var(--cloth); color: var(--paper) }
+body.light footer, body.light footer .lbl { color: var(--dim) }
+body.light footer a { color: var(--cloth) }
+body.light .stage { box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--cloth) 60%, transparent) }
+body.light .shade { background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(0,0,0,.25)) }

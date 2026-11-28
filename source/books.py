@@ -41,8 +41,9 @@ BOOKS = [
         ],
         "appendices": ["Mathematical Toolkit", "The Code", "Notation and Reading List"],
         "first_chapter": 1,
-        # cloth, ink (foil), page tint, edge of the pages
-        "colors": {"cloth": "#33402a", "ink": "#e2a75f", "tint": "#1b2016", "fg": "#efd9b4"},
+        # cloth, ink (foil), page tint, fg; paper/text/accent: the light book page (dark text on a wash of the stage)
+        "colors": {"cloth": "#33402a", "ink": "#e2a75f", "tint": "#1b2016", "fg": "#efd9b4",
+                   "paper": "#f1eedf", "text": "#1f2818", "accent": "#7d5321"},
     },
     {
         "slug": "isochrons",
@@ -79,7 +80,8 @@ BOOKS = [
         ],
         "appendices": ["Linear Algebra Toolkit", "The Code", "Notation and Reading List"],
         "first_chapter": 1,
-        "colors": {"cloth": "#1e2c3e", "ink": "#dcbc6c", "tint": "#121922", "fg": "#ecdcb8"},
+        "colors": {"cloth": "#1e2c3e", "ink": "#dcbc6c", "tint": "#121922", "fg": "#ecdcb8",
+                   "paper": "#eceee9", "text": "#142131", "accent": "#735a17"},
     },
     {
         "slug": "statmech",
@@ -112,6 +114,7 @@ BOOKS = [
         ],
         "appendices": ["Mathematical Toolkit", "The Code", "Notation and Reading List"],
         "first_chapter": 0,
-        "colors": {"cloth": "#2b2338", "ink": "#e6bd8e", "tint": "#17131e", "fg": "#ecd9c0"},
+        "colors": {"cloth": "#2b2338", "ink": "#e6bd8e", "tint": "#17131e", "fg": "#ecd9c0",
+                   "paper": "#efe9ec", "text": "#221a2e", "accent": "#80502c"},
     },
 ]
