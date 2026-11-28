@@ -142,7 +142,7 @@ def topbar(root, sub_left, sub_right):
 
 def footer(root):
     return f"""<footer>
-  <div>Made by <a href="https://github.com/ZetaOne" target="_blank" rel="noopener">{e(ME)}</a>.
+  <div>Made by <a href="https://github.com/ZetaOne" target="_blank" rel="noopener">JKG</a> + Claude.
     Every simulation is computed with <a href="{XPP}" target="_blank" rel="noopener">XPPAUT</a> by G. Bard Ermentrout,
     through <a href="{PYX}" target="_blank" rel="noopener">pyauto-xpp</a>.</div>
   <div class="mono"><a href="{XWEB}" target="_blank" rel="noopener">XPPAUT-Web</a> &nbsp;&middot;&nbsp;
