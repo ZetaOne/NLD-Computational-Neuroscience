@@ -120,6 +120,7 @@ def head(title, desc, root, extra="", img="wilson-cowan"):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0a">
 <link rel="icon" href="{FAVICON}">
+<link rel="apple-touch-icon" href="{root}icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{root}style.css">
