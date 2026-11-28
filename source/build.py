@@ -235,17 +235,14 @@ def inside(b):
             title = e(ch["title"])
             if online:
                 title = f'<a href="{b["read"]}#{ch["id"]}" target="_blank" rel="noopener">{title}</a>'
-                thumb = (f'<a class="th" href="{b["read"]}#{ch["id"]}" target="_blank" rel="noopener" tabindex="-1">'
-                         f'<img src="{b["site"]}thumbs/{ch["id"]}.webp" alt="" loading="lazy"></a>')
                 acts = (f'<a class="pill ink" href="{b["read"]}#{ch["id"]}" target="_blank" rel="noopener">+ Read +</a>'
                         + (f'<a class="pill ink" href="{b["site"]}{ch["deck"]}" target="_blank" rel="noopener">+ Slides +</a>' if ch["deck"] else ""))
             else:
-                thumb = f'<div class="th none"><img src="../../art/{b["slug"]}-motif.svg" alt=""></div>'
                 acts = '<span class="pill ink off">In preparation</span>'
             secs = "".join(f"<li>{e(x)}</li>" for x in ch["sections"])
             rows.append(f"""<article class="chap"><div class="no">{num}</div>
   <div class="tx"><h3>{title}</h3><p class="cs">{e(ch["sub"])}</p><p class="ld">{e(ch["lede"])}</p>
-    {f'<ol class="secs">{secs}</ol>' if secs else ''}<div class="ca">{acts}</div></div>{thumb}</article>""")
+    {f'<ol class="secs">{secs}</ol>' if secs else ''}<div class="ca">{acts}</div></div></article>""")
         out.append(f"""<div class="part"><div class="ph"><span class="mono lbl">[ {e(p["kicker"])} ]</span><h2>{e(p["title"])}</h2>
   <p>{e(p["blurb"])}</p></div>{"".join(rows)}</div>""")
     apps = "".join(f'<li><b>{chr(65 + k)}</b>' + (f'<a href="{b["read"]}#{a["id"]}" target="_blank" rel="noopener">{e(a["title"])}</a>' if online else e(a["title"]))

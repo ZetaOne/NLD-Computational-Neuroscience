@@ -225,7 +225,7 @@ section.inside { padding: 80px var(--gut) 20px; color: var(--ink) }
 .inside .ph .lbl { grid-column: 1 / -1 }
 .inside .ph h2 { font: 400 clamp(32px, 3.4vw, 50px)/1.02 var(--serif); margin: 0 }
 .inside .ph p { margin: 0; font-size: 17px; opacity: .9 }
-.chap { display: grid; grid-template-columns: 72px minmax(0, 1fr) 260px; gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); align-items: start }
+.chap { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); align-items: start }
 .chap .no { font: 400 54px/0.9 var(--serif); opacity: .85 }
 .chap h3 { font: 400 clamp(26px, 2.3vw, 34px)/1.08 var(--serif); margin: 0 0 4px }
 .chap h3 a { text-decoration: none }
@@ -249,7 +249,6 @@ section.inside { padding: 80px var(--gut) 20px; color: var(--ink) }
 .inside .apps li i { opacity: .75; font-size: 16px; margin-left: 8px }
 @media (max-width: 900px) {
   .chap { grid-template-columns: 48px minmax(0, 1fr) }
-  .chap .th { grid-column: 2; max-width: 360px }
   .chap .no { font-size: 40px }
   .inside .ph { grid-template-columns: 1fr }
 }
