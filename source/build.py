@@ -168,8 +168,14 @@ def footer(root):
 </footer>"""
 
 
-def scripts(root):
-    return f'<script type="application/json" id="books-data">{data_json(root)}</script>\n<script src="{root}app.js" defer></script>'
+def note(root, mode="strip"):
+    """The disclaimer (web/disclaimer.js, from release/): a card on the first visit to the home page, a note elsewhere."""
+    return f'<script src="{root}disclaimer.js" data-key="books" data-mode="{mode}" data-report="{REPO}/issues" defer></script>'
+
+
+def scripts(root, mode="strip"):
+    return (f'<script type="application/json" id="books-data">{data_json(root)}</script>\n<script src="{root}app.js" defer></script>\n'
+            + note(root, mode))
 
 
 # =============================================================================
@@ -228,7 +234,7 @@ def index():
 </section>
 </main>
 {footer(root)}
-{scripts(root)}
+{scripts(root, "banner")}
 </body>
 </html>
 """
@@ -340,6 +346,7 @@ def soon_page():
 <main class="blank"><div><h1>In preparation</h1><p>This page is not written yet.</p>
 <p class="mono"><a href="{root}">&larr; Back to the books</a></p></div></main>
 {footer(root)}
+{note(root)}
 </body>
 </html>
 """)
