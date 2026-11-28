@@ -1,0 +1,298 @@
+{
+ "parts": [
+  {
+   "id": "part1",
+   "kicker": "Part I",
+   "title": "Oscillators and Phase",
+   "blurb": "What a limit cycle is, why it behaves like a clock, how its stability is measured, and how the clock's reading (phase) can be extended to points that are not on the cycle. This part ends with the definition of an isochron.",
+   "chapters": [
+    {
+     "id": "ch01",
+     "kicker": "Chapter 1",
+     "title": "Flows, Phase Portraits and Limit Cycles",
+     "sub": "A fast recap of planar dynamics, ending at the Hopf bifurcation",
+     "lede": "A neuron that fires regularly is a clock. Every few milliseconds its membrane voltage shoots up, falls back, recovers and shoots up again. Now give it a brief jolt of current. It may fire a little earlier, or a little later, or hardly change at all.",
+     "sections": [
+      "Differential equations are vector fields",
+      "The flow",
+      "Fixed points and linearisation",
+      "Nullclines",
+      "Limit cycles",
+      "The Hopf bifurcation: how clocks are born"
+     ],
+     "deck": "decks/ch01/isochron-ch01_deck.html"
+    },
+    {
+     "id": "ch02",
+     "kicker": "Chapter 2",
+     "title": "A Periodic Orbit Is a Clock",
+     "sub": "Period, phase on the cycle, and why phase is not arclength",
+     "lede": "A stable limit cycle is more than a closed curve. A state on it comes back to the same place after exactly TTT time units, again and again, forever. That makes it a clock.",
+     "sections": [
+      "The cycle as a loop in time",
+      "Phase on the cycle",
+      "Phase always advances at the same rate",
+      "Phase is not arclength",
+      "Two clocks and their phase difference"
+     ],
+     "deck": "decks/ch02/isochron-ch02_deck.html"
+    },
+    {
+     "id": "ch03",
+     "kicker": "Chapter 3",
+     "title": "How Stable Is a Cycle?",
+     "sub": "Poincaré maps, the time-T map and Floquet multipliers",
+     "lede": "A ball at the bottom of a bowl is stable: push it and it rolls back. A limit cycle is stable in a subtler sense. Push a state off the cycle and it comes back to the cycle, but not necessarily to the point it was pushed from. In one direction perturbations die out; in another they persist forever.",
+     "sections": [
+      "Two kinds of perturbation",
+      "The Poincaré map: strobing a cycle",
+      "The time-TTT map: every point of Γ\\GammaΓ is a fixed point",
+      "Computing λ\\lambdaλ: the variational equation and Liouville's formula",
+      "Left eigenvectors: a preview"
+     ],
+     "deck": "decks/ch03/isochron-ch03_deck.html"
+    },
+    {
+     "id": "ch04",
+     "kicker": "Chapter 4",
+     "title": "Asymptotic Phase and Isochrons",
+     "sub": "Extending the clock to the whole basin",
+     "lede": "We now have a clock (Chapter 2) that pulls every nearby state back onto its dial (Chapter 3). This chapter asks the question Chapter 2 ended with. If a state starts off the cycle, what time will the clock show once it has settled? The answer is a number, the asymptotic phase, attached to every point of the basin of attraction.",
+     "sections": [
+      "The thought experiment",
+      "Example 1: the radial isochron clock",
+      "Example 2: twist makes spirals",
+      "Four properties that make isochrons useful",
+      "A real oscillator"
+     ],
+     "deck": "decks/ch04/isochron-ch04_deck.html"
+    }
+   ]
+  },
+  {
+   "id": "part2",
+   "kicker": "Part II",
+   "title": "The Geometry of Isochrons",
+   "blurb": "Isochrons as stable manifolds, the phase response curve as the gradient of phase, the strange places where phase is undefined, and the slow–fast systems that make isochrons hard to see and harder to compute.",
+   "chapters": [
+    {
+     "id": "ch05",
+     "kicker": "Chapter 5",
+     "title": "Stable Manifolds and Foliations",
+     "sub": "An isochron is the strong stable manifold of a point on the cycle",
+     "lede": "Chapter 4 ended with an observation: one period of the flow maps each isochron into itself and slides its points towards the cycle point it is named after. This chapter turns that observation into the theorem behind the whole paper:",
+     "sections": [
+      "Stable manifolds of a saddle",
+      "Maps have stable manifolds too",
+      "The linear approximation: the stable normal bundle",
+      "From local to global"
+     ],
+     "deck": "decks/ch05/isochron-ch05_deck.html"
+    },
+    {
+     "id": "ch06",
+     "kicker": "Chapter 6",
+     "title": "Phase Response Curves",
+     "sub": "Kicks, phase shifts, and the gradient of the phase",
+     "lede": "Why would anyone want isochrons? The first and most practical answer is the phase response curve (PRC). Kick an oscillator and measure how much its rhythm is advanced or delayed, as a function of when in the cycle the kick arrived. Neuroscientists measure PRCs in the lab by injecting brief current pulses into neurons.",
+     "sections": [
+      "A kick is a jump between isochrons",
+      "Small kicks: the PRC is a gradient",
+      "The adjoint method: the gradient without the isochrons",
+      "Checking it",
+      "Big kicks: Winfree's two types of resetting",
+      "A neuron's PRC"
+     ],
+     "deck": "decks/ch06/isochron-ch06_deck.html"
+    },
+    {
+     "id": "ch07",
+     "kicker": "Chapter 7",
+     "title": "Phaseless Sets",
+     "sub": "Where every isochron meets: Winfree's conjectures and Guckenheimer's theorems",
+     "lede": "Every figure of isochrons so far has had a point where all the colours meet, the origin of the radial clock or the fixed point inside van der Pol. Points like these have no asymptotic phase: a state started there never joins the rhythm.",
+     "sections": [
+      "Where phase is undefined",
+      "Every isochron runs into the phaseless set",
+      "Phase randomisation",
+      "When the phaseless set is a curve",
+      "Winfree's conjectures and Guckenheimer's theorems"
+     ],
+     "deck": "decks/ch07/isochron-ch07_deck.html"
+    },
+    {
+     "id": "ch08",
+     "kicker": "Chapter 8",
+     "title": "Slow–Fast Systems",
+     "sub": "Relaxation oscillations, slow manifolds and canards",
+     "lede": "Neurons, hearts and many chemical clocks share a feature: some of their variables change much faster than others. A neuron's voltage jumps by 100 mV in a millisecond, while the gating variable that resets it crawls back over tens of milliseconds.",
+     "sections": [
+      "Two time scales",
+      "The critical manifold and its stability",
+      "Slow manifolds: what survives for ε>0\\varepsilon>0ε>0",
+      "Why repelling slow manifolds are dramatic: canards",
+      "Isochrons of a slow–fast oscillator"
+     ],
+     "deck": "decks/ch08/isochron-ch08_deck.html"
+    },
+    {
+     "id": "ch08b",
+     "kicker": "Chapter 9",
+     "title": "Four Oscillators, One Method",
+     "sub": "Van der Pol, FitzHugh–Nagumo, Morris–Lecar and the reduced Hodgkin–Huxley neuron, side by side",
+     "lede": "Before reading the paper it pays to see the whole workflow, from equations to isochrons, applied to more than one oscillator, so that we know which features are universal and which belong to a particular model.",
+     "sections": [
+      "The four models",
+      "The recipe",
+      "Step 4 for all four: the isochrons",
+      "Steps 1–3 for all four: cycles and PRCs",
+      "The comparison table"
+     ],
+     "deck": "decks/ch08b/isochron-ch08b_deck.html"
+    }
+   ]
+  },
+  {
+   "id": "part3",
+   "kicker": "Part III",
+   "title": "The Paper",
+   "blurb": "Osinga & Moehlis (2010), section by section: why integrating backwards fails, the ideas behind numerical continuation, their boundary-value method, the reduced Hodgkin–Huxley model, and what the global isochrons of a neuron look like.",
+   "chapters": [
+    {
+     "id": "ch09",
+     "kicker": "Chapter 10",
+     "title": "Computing Isochrons: The Problem",
+     "sub": "Backward integration, local approximations, and the cycle as a boundary-value problem (paper §2)",
+     "lede": "We now know what isochrons are (Part I) and what they look like and why (Part II). Part III reads the paper itself. This chapter covers its Section 2 and the beginning of Section 3: the problem. Isochrons can almost never be written down, so they must be computed.",
+     "sections": [
+      "Three ways to compute isochrons",
+      "Ingredient one: the cycle and its stable bundle as one BVP",
+      "Ingredient two fails: backward integration",
+      "What a better method must do"
+     ],
+     "deck": "decks/ch09/isochron-ch09_deck.html"
+    },
+    {
+     "id": "ch10",
+     "kicker": "Chapter 11",
+     "title": "Numerical Continuation in a Nutshell",
+     "sub": "Following solutions as something changes: Newton, pseudo-arclength and collocation",
+     "lede": "The paper's method is built from two numerical ideas: continuation, which follows a curve of solutions as something changes, and collocation, which solves boundary-value problems. Both are the engine of AUTO, the program the authors used (and the one inside XPPAUT, which we have been driving from Python).",
+     "sections": [
+      "Solutions come in curves",
+      "Natural continuation and why it fails",
+      "Pseudo-arclength continuation",
+      "Boundary-value problems and collocation",
+      "Continuation of boundary-value problems"
+     ],
+     "deck": "decks/ch10/isochron-ch10_deck.html"
+    },
+    {
+     "id": "ch11",
+     "kicker": "Chapter 12",
+     "title": "The Osinga–Moehlis Method",
+     "sub": "Isochrons as families of orbit segments (paper §3)",
+     "lede": "This chapter is the heart of the paper, its Section 3. The idea fits in one sentence:",
+     "sections": [
+      "The isochron is an unknown Poincaré section",
+      "Step 1: orbit segments that end on LηL_\\etaLη​",
+      "Step 2: when δ\\deltaδ reaches η\\etaη, add a period",
+      "The neuron: the paper's Figure 4",
+      "Accuracy"
+     ],
+     "deck": "decks/ch11/isochron-ch11_deck.html"
+    },
+    {
+     "id": "ch12",
+     "kicker": "Chapter 13",
+     "title": "The Reduced Hodgkin–Huxley Model",
+     "sub": "From four equations to two (paper §4, first part)",
+     "lede": "The paper tests its method on a planar caricature of the most famous model in neuroscience. This chapter shows where that model comes from (the Hodgkin–Huxley equations of 1952), how two of its four variables are eliminated, and what the resulting planar system looks like: its nullclines, its spiking cycle, its equilibrium and …",
+     "sections": [
+      "Hodgkin and Huxley",
+      "From four variables to two",
+      "The phase plane",
+      "Bifurcations in the applied current"
+     ],
+     "deck": "decks/ch12/isochron-ch12_deck.html"
+    },
+    {
+     "id": "ch13",
+     "kicker": "Chapter 14",
+     "title": "The Global Isochrons of a Neuron",
+     "sub": "Accumulation, boomerangs and self-similarity (paper §4)",
+     "lede": "Everything is now in place: a neuron model with a spiking cycle (Chapter 13), the theory of what its isochrons must do (Parts I and II), and two independent ways to compute them, continuation of orbit segments (Chapter 12) and brute-force phase maps.",
+     "sections": [
+      "One hundred isochrons",
+      "The band along the repelling slow manifold",
+      "One isochron, followed by arclength",
+      "Self-similarity at the equilibrium",
+      "The consistency test"
+     ],
+     "deck": "decks/ch13/isochron-ch13_deck.html"
+    },
+    {
+     "id": "ch14",
+     "kicker": "Chapter 15",
+     "title": "What It Means and What Came Next",
+     "sub": "Applications, higher dimensions, Winfree's puzzle and Koopman isochrons (paper §5)",
+     "lede": "We end where the paper ends, with its Section 5: what global isochrons are good for, how the method extends beyond the plane, and where the subject went after 2010. Three applications from the paper come first: finite-size phase resetting, desynchronising neurons, and connecting generators to a power grid.",
+     "sections": [
+      "What the paper achieved",
+      "Application 1: phase response to finite kicks",
+      "Application 2: desynchronising neurons",
+      "Application 3: power grids",
+      "Beyond the plane",
+      "What came next"
+     ],
+     "deck": "decks/ch14/isochron-ch14_deck.html"
+    }
+   ]
+  }
+ ],
+ "appendices": [
+  {
+   "id": "appA",
+   "kicker": "Appendix A",
+   "title": "Linear Algebra Toolkit",
+   "sub": "Eigenvectors, left eigenvectors and matrix exponentials",
+   "lede": "This appendix collects the linear algebra used in the book, with the geometric meaning of each fact. Everything is in two dimensions, which is all the paper needs, but it generalises directly.",
+   "sections": [
+    "Eigenvalues and eigenvectors",
+    "Linear ODEs and the matrix exponential",
+    "Similar matrices have the same eigenvalues",
+    "Left eigenvectors",
+    "The power method",
+    "Determinant and area: one picture"
+   ],
+   "deck": null
+  },
+  {
+   "id": "appB",
+   "kicker": "Appendix B",
+   "title": "The Code",
+   "sub": "pyauto-xpp, the numerics library and every figure script",
+   "lede": "Every number and figure in this book was computed by code that you can read and run. Each figure caption has a code ↗ link that opens the script that made it, as a syntax-highlighted page in your browser with a download link. The full list is in the code index.",
+   "sections": [
+    "The tools",
+    "The numerics library: iso_lib.py",
+    "Checks",
+    "Running it"
+   ],
+   "deck": null
+  },
+  {
+   "id": "appC",
+   "kicker": "Appendix C",
+   "title": "Notation and Reading List",
+   "sub": "Symbols, a glossary, and where to go next",
+   "lede": "All of these are in resources/isochron/refs/ unless marked otherwise (see the README there).",
+   "sections": [
+    "Notation",
+    "Glossary",
+    "Reading list"
+   ],
+   "deck": null
+  }
+ ]
+}

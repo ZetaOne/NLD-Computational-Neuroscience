@@ -9,6 +9,7 @@ site/ is the git repo (GitHub Pages, main /). The builder rewrites everything ex
 """
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -52,9 +53,10 @@ def motif_svg(b):
     (OUT / "art" / f"{b['slug']}-motif.svg").write_text("".join(parts))
 
 
-def style(b):
+def style(b, root=None):
     c = b["colors"]
-    return f'--cloth:{c["cloth"]};--ink:{c["ink"]};--tint:{c["tint"]}'
+    m = f';--motif:url({root}art/{b["slug"]}-motif.svg)' if root else ""
+    return f'--cloth:{c["cloth"]};--ink:{c["ink"]};--tint:{c["tint"]}{m}'
 
 
 def cover(b, root):
@@ -93,7 +95,8 @@ def soon(root):
 
 
 def data_json(root):
-    return json.dumps([{"title": b["title"], "read": b["read"], "href": href(b, root), "soon": soon(root)} for b in BOOKS])
+    return json.dumps([{"title": b["title"], "read": b["read"], "href": href(b, root), "soon": soon(root), "colors": b["colors"]}
+                       for b in BOOKS])
 
 
 def ticker(root, cur):
@@ -170,7 +173,7 @@ def index():
     ghosts = "".join('<div class="sb ghost" aria-hidden="true"><div class="spn"></div></div>' for _ in range(3))
     desc = "Guided readings of research papers in nonlinear dynamics and computational neuroscience, every figure computed with XPPAUT."
     body = f"""{head(TITLE, desc, root)}
-<body data-page="home" data-cur="0" data-root="{root}">
+<body class="themed" data-page="home" data-cur="0" data-root="{root}" style="{style(BOOKS[0])}">
 {MARK}
 {topbar(root, '<span class="lbl">[ New &amp; forthcoming ]</span>', '<span class="lbl keys">[&larr; &rarr;] turn the shelf &middot; drag a book to turn it</span>')}
 <main>
@@ -217,6 +220,43 @@ def index():
     (OUT / "index.html").write_text(body)
 
 
+def inside(b):
+    """Part by part: every chapter with its subtitle, opening lines, sections, thumbnail, read and slides links."""
+    f = ART / f"{b['slug']}-contents.json"
+    if not f.exists():
+        return ""
+    c = json.loads(f.read_text())
+    online = b["status"] == "online"
+    out = []
+    for p in c["parts"]:
+        rows = []
+        for ch in p["chapters"]:
+            num = re.sub(r"\D", "", ch["kicker"]) or ch["id"][-2:]
+            title = e(ch["title"])
+            if online:
+                title = f'<a href="{b["read"]}#{ch["id"]}" target="_blank" rel="noopener">{title}</a>'
+                thumb = (f'<a class="th" href="{b["read"]}#{ch["id"]}" target="_blank" rel="noopener" tabindex="-1">'
+                         f'<img src="{b["site"]}thumbs/{ch["id"]}.webp" alt="" loading="lazy"></a>')
+                acts = (f'<a class="pill ink" href="{b["read"]}#{ch["id"]}" target="_blank" rel="noopener">+ Read +</a>'
+                        + (f'<a class="pill ink" href="{b["site"]}{ch["deck"]}" target="_blank" rel="noopener">+ Slides +</a>' if ch["deck"] else ""))
+            else:
+                thumb = f'<div class="th none"><img src="../../art/{b["slug"]}-motif.svg" alt=""></div>'
+                acts = '<span class="pill ink off">In preparation</span>'
+            secs = "".join(f"<li>{e(x)}</li>" for x in ch["sections"])
+            rows.append(f"""<article class="chap"><div class="no">{num}</div>
+  <div class="tx"><h3>{title}</h3><p class="cs">{e(ch["sub"])}</p><p class="ld">{e(ch["lede"])}</p>
+    {f'<ol class="secs">{secs}</ol>' if secs else ''}<div class="ca">{acts}</div></div>{thumb}</article>""")
+        out.append(f"""<div class="part"><div class="ph"><span class="mono lbl">[ {e(p["kicker"])} ]</span><h2>{e(p["title"])}</h2>
+  <p>{e(p["blurb"])}</p></div>{"".join(rows)}</div>""")
+    apps = "".join(f'<li><b>{chr(65 + k)}</b>' + (f'<a href="{b["read"]}#{a["id"]}" target="_blank" rel="noopener">{e(a["title"])}</a>' if online else e(a["title"]))
+                   + (f' <i>{e(a["sub"])}</i>' if a["sub"] else "") + "</li>" for k, a in enumerate(c["appendices"]))
+    return f"""<section class="inside" id="inside" aria-labelledby="h-inside">
+  <div class="ih"><span class="mono lbl">[ Inside the book ]</span><h2 id="h-inside">Inside:</h2></div>
+  {"".join(out)}
+  <div class="part"><div class="ph"><span class="mono lbl">[ Tools and reference ]</span><h2>Appendices</h2></div><ol class="apps">{apps}</ol></div>
+</section>"""
+
+
 def book_page(i, b):
     root = "../../"
     st = b["stats"]
@@ -239,7 +279,7 @@ def book_page(i, b):
     stats = f'{st["chapters"]} chapters &middot; {st["appendices"]} appendices' + (f' &middot; {st["pages"]} pages' if st["pages"] else "")
     desc = " ".join(p for p in b["blurb"])
     body = f"""{head(f'{b["title"]} — {TITLE}', b["subtitle"], root, img=b["slug"])}
-<body class="book-page" data-page="book" data-cur="{i}" data-root="{root}" style="{style(b)}">
+<body class="book-page themed" data-page="book" data-cur="{i}" data-root="{root}" style="{style(b, root)}">
 {MARK}
 {topbar(root, '<span class="lbl">[ ' + ('Online' if b["status"] == "online" else 'In preparation') + ' ]</span>', f'<a class="lbl" href="{root}">&larr; [Esc] to home</a>')}
 <main>
@@ -261,10 +301,12 @@ def book_page(i, b):
       <p class="subt" style="text-indent:0">{e(b["subtitle"])}</p>
       {"".join(f"<p>{p}</p>" for p in b["blurb"])}</div>
     <div class="blk"><div class="mono lbl">[ Read ]</div><div class="rows">{rows}</div></div>
-    <div class="blk"><div class="mono lbl">[ Contents ]</div><div class="mono stats" style="margin-top:8px;opacity:.7">{stats}</div>
-      <div class="toc">{"".join(toc)}</div></div>
+    <div class="blk"><div class="mono lbl">[ Contents ]</div><div class="mono stats" style="margin-top:8px;opacity:.75">{stats}</div>
+      <ol class="parts">{"".join(f"<li>{e(pt)}</li>" for pt, _ in b["parts"])}</ol>
+      <p style="margin:14px 0 0"><a class="pill ink" href="#inside">+ Inside the book &darr; +</a></p></div>
   </article>
 </div>
+{inside(b)}
 </main>
 {footer(root)}
 {scripts(root)}
@@ -327,7 +369,7 @@ def main():
     if src.exists():
         shutil.rmtree(src)
     (src / "art").mkdir(parents=True)
-    for f in ("books.py", "build.py", "cover_png.py"):
+    for f in ("books.py", "build.py", "cover_png.py", "contents.py"):
         shutil.copy2(HERE / f, src / f)
     shutil.copy2(HERE / "art" / "make_art.py", src / "art" / "make_art.py")
     shutil.copytree(WEB, src / "web")

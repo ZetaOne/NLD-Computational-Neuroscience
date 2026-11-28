@@ -191,3 +191,65 @@ footer .lbl { color: var(--dim) }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important }
 }
+
+/* ---------------- the book's colours run through the page ---------------- */
+body.themed { --rule: color-mix(in srgb, var(--ink) 24%, transparent); --acc: var(--ink); background-color: var(--tint);
+  transition: background-color 1.2s ease }
+body.themed .topbar { border-bottom-color: color-mix(in srgb, var(--ink) 70%, transparent) }
+body.themed .lbl, body.themed .cap, body.themed .topnav a, body.themed .word { color: var(--ink); transition: color 1.2s }
+body.themed .tk.on { color: var(--ink) }
+body.themed .tk { color: color-mix(in srgb, var(--ink) 38%, #6f6a60) }
+body.themed .about h2, body.themed .about p a { color: var(--ink) }
+body.themed footer { border-top-color: var(--rule) }
+body.themed footer a { color: var(--ink) }
+body.themed ::selection { background: var(--ink); color: var(--tint) }
+body.themed .shelf { border-bottom-color: color-mix(in srgb, var(--cloth) 70%, #000) }
+.pill.ink { color: var(--ink); background: color-mix(in srgb, var(--cloth) 70%, transparent); border-color: color-mix(in srgb, var(--ink) 45%, transparent) }
+.pill.ink:hover { background: var(--cloth); border-color: var(--ink) }
+.pill.off { opacity: .55; pointer-events: none }
+/* a faint watermark of the cover motif behind the book page */
+body.book-page::before { content: ""; position: fixed; inset: 10vh -10vw auto auto; width: 70vw; height: 80vh; background: var(--motif) no-repeat center / contain;
+  opacity: .05; pointer-events: none; z-index: 0 }
+body.book-page main, body.book-page footer, body.book-page header { position: relative; z-index: 1 }
+.info .parts { margin: 12px 0 0; padding: 0; list-style: none; color: var(--ink); counter-reset: pt }
+.info .parts li { counter-increment: pt; padding: 4px 0; border-bottom: 1px dotted var(--rule); font-size: 16.5px }
+.info .parts li::before { content: "Part " counter(pt, upper-roman); font: 500 10.5px var(--mono); letter-spacing: .06em; opacity: .7; margin-right: 10px }
+
+/* ---------------- inside the book ---------------- */
+section.inside { padding: 80px var(--gut) 20px; color: var(--ink) }
+.inside .ih { border-top: 1px solid var(--rule); padding-top: 8px }
+.inside .ih h2 { font: 400 clamp(56px, 8vw, 120px)/.95 var(--serif); margin: 10px 0 30px; letter-spacing: -.01em }
+.inside .part { margin: 0 0 54px }
+.inside .ph { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px 40px; border-top: 1px solid var(--ink);
+  padding: 10px 0 22px; align-items: start }
+.inside .ph .lbl { grid-column: 1 / -1 }
+.inside .ph h2 { font: 400 clamp(32px, 3.4vw, 50px)/1.02 var(--serif); margin: 0 }
+.inside .ph p { margin: 0; font-size: 17px; opacity: .9 }
+.chap { display: grid; grid-template-columns: 72px minmax(0, 1fr) 260px; gap: 24px; padding: 22px 0; border-top: 1px solid var(--rule); align-items: start }
+.chap .no { font: 400 54px/0.9 var(--serif); opacity: .85 }
+.chap h3 { font: 400 clamp(26px, 2.3vw, 34px)/1.08 var(--serif); margin: 0 0 4px }
+.chap h3 a { text-decoration: none }
+.chap h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+.chap .cs { font-style: italic; margin: 0 0 10px; opacity: .9 }
+.chap .ld { margin: 0 0 10px; max-width: 70ch; color: color-mix(in srgb, var(--ink) 55%, #e9e2d2) }
+.chap .secs { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font: 500 10.5px/1.5 var(--mono);
+  letter-spacing: .05em; text-transform: uppercase; opacity: .7 }
+.chap .secs li::before { content: "·  "; opacity: .6 }
+.chap .ca { display: flex; gap: 8px; flex-wrap: wrap }
+.chap .th { display: block; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--cloth);
+  border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent) }
+.chap .th img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.9); transition: transform .6s }
+.chap .th:hover img { transform: scale(1.04) }
+.chap .th.none { display: grid; place-items: center }
+.chap .th.none img { width: 70%; height: 70%; object-fit: contain; opacity: .5 }
+.inside .apps { list-style: none; margin: 0; padding: 0 }
+.inside .apps li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 19px }
+.inside .apps li b { font: 400 22px var(--serif); display: inline-block; width: 2em; opacity: .8 }
+.inside .apps li a { text-decoration: none }
+.inside .apps li i { opacity: .75; font-size: 16px; margin-left: 8px }
+@media (max-width: 900px) {
+  .chap { grid-template-columns: 48px minmax(0, 1fr) }
+  .chap .th { grid-column: 2; max-width: 360px }
+  .chap .no { font-size: 40px }
+  .inside .ph { grid-template-columns: 1fr }
+}

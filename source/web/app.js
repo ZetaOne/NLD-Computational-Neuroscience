@@ -92,6 +92,8 @@
       if (b.read) { open.target = '_blank'; open.rel = 'noopener' } else { open.removeAttribute('target') }
       det.href = b.href;
     }
+    const c = b.colors, bs = document.body.style;          // the page takes the book's colours
+    bs.setProperty('--tint', c.tint); bs.setProperty('--ink', c.ink); bs.setProperty('--cloth', c.cloth);
     markTicker(); centreOn(cur);
     if (byUser) lastSwitch = performance.now() + 6000;      // a little longer after the reader chooses
     else lastSwitch = performance.now();
