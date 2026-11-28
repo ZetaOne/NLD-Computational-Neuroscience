@@ -63,12 +63,12 @@ def cover(b, root):
     pre = '<span class="pre">IN PREPARATION</span>' if b["status"] != "online" else ""
     return (f'<div class="cv" style="{style(b)}"><div class="t{long}">{t}</div>{pre}'
             f'<img class="mo" src="{root}art/{b["slug"]}-motif.svg" alt="" draggable="false">'
-            f'<div class="au">{e(ME)}</div><svg class="mk" aria-hidden="true"><use href="#mk"/></svg></div>')
+            f'<svg class="mk" aria-hidden="true"><use href="#mk"/></svg></div>')
 
 
 def spine(b):
     fs = ' style="font-size:34cqw"' if len(b["spine"]) > 18 else ""
-    return (f'<div class="spn" style="{style(b)}"><div class="st"{fs}>{e(b["spine"])}</div><div class="sa">Gochhayat</div>'
+    return (f'<div class="spn" style="{style(b)}"><div class="st"{fs}>{e(b["spine"])}</div>'
             f'<svg class="mk" aria-hidden="true"><use href="#mk"/></svg></div>')
 
 
@@ -254,7 +254,7 @@ def book_page(i, b):
     <div class="cap mono"><span><span aria-hidden="true">[&#9656;]</span> {e(b["title"])}</span><span class="lbl">drag to turn</span></div>
   </div>
   <article class="info">
-    <div class="row1 mono lbl">[ Manuscript + author ]</div>
+    <div class="row1 mono lbl">[ Manuscript ]</div>
     <h1>{e(b["title"])}</h1>
     <p class="after">+ {e(b["after"])} +</p>
     <div class="blk desc"><div class="mono lbl">[ Description ]</div>
@@ -263,7 +263,6 @@ def book_page(i, b):
     <div class="blk"><div class="mono lbl">[ Read ]</div><div class="rows">{rows}</div></div>
     <div class="blk"><div class="mono lbl">[ Contents ]</div><div class="mono stats" style="margin-top:8px;opacity:.7">{stats}</div>
       <div class="toc">{"".join(toc)}</div></div>
-    <div class="blk"><div class="mono lbl">[ Author ]</div><p class="subt" style="margin-top:8px">{e(ME)}</p></div>
   </article>
 </div>
 </main>

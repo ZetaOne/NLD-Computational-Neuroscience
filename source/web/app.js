@@ -42,7 +42,8 @@
   const bgs = stage ? $$('.bgs img', stage) : [];
   let user = 0, vel = 0, dragging = false, lastX = 0, hover = false, t0 = performance.now();
   function pose(t) {
-    const b = slots[cur] && $('.b3', slots[cur]);
+    const sl = page === 'home' ? slots[cur] : slots[0];     // a book page has its one book in the first slot
+    const b = sl && $('.b3', sl);
     if (!b) return;
     const s = still ? 0 : t / 1000;
     const ry = -26 + 18 * Math.sin(s * .32) + user, rx = 9 + 4 * Math.sin(s * .45 + 1), rz = -5 + 4 * Math.sin(s * .23);
