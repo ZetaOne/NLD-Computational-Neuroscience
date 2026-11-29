@@ -7,7 +7,7 @@ is computed with Bard Ermentrout's [XPPAUT](https://sites.pitt.edu/~phase/bard/b
 
 - **Wilson–Cowan: Populations of Neurons**: [the book](https://zetaone.github.io/Wilson-Cowan-Notebook/)
 - **Isochrons: Where Phase Lives**: [the book](https://zetaone.github.io/Isochrons-Notebook/)
-- **Statistical-Mechanics-of-Neurons**: in preparation
+- **Statistical-Mechanics-of-Neurons**: [the book](https://zetaone.github.io/Statistical-Mechanics-of-Neurons/)
 
 ## About this repository
 

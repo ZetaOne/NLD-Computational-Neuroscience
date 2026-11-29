@@ -90,7 +90,7 @@ BOOKS = [
         "spine": "Statistical-Mechanics-of-Neurons",
         "subtitle": "Many neurons, few laws: from the Boltzmann distribution to criticality in cortex",
         "after": "a companion to the Wilson–Cowan book",
-        "status": "preparation",
+        "status": "online",
         "blurb": [
             "A companion to the Wilson–Cowan book. It explains how the tools of statistical physics (ensembles, "
             "entropy, master equations, mean fields, path integrals, critical phenomena) describe networks of "
@@ -98,8 +98,11 @@ BOOKS = [
             "Every picture comes first; every simulation is computed with XPPAUT through pyauto-xpp or with "
             "short NumPy/Numba programs, and the code is one click away.",
         ],
-        "site": None, "read": None, "pdf": None, "repo": None,
-        "stats": {"chapters": 15, "appendices": 3, "pages": None, "decks": None},
+        "site": "https://zetaone.github.io/Statistical-Mechanics-of-Neurons/",
+        "read": "https://zetaone.github.io/Statistical-Mechanics-of-Neurons/statmech-neuro.html",
+        "pdf": "https://zetaone.github.io/Statistical-Mechanics-of-Neurons/statmech-neuro.pdf",
+        "repo": "https://github.com/ZetaOne/Statistical-Mechanics-of-Neurons",
+        "stats": {"chapters": 15, "appendices": 3, "pages": 91, "decks": 15},
         "parts": [
             ("Statistical Mechanics in Brief", ["A Statistical Mechanics Primer"]),
             ("Tools", ["Why Statistical Mechanics for Brains?", "Probability, Entropy and the Ising Model",
