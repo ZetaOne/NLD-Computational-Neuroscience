@@ -110,7 +110,7 @@
       if (!el.classList.contains('open')) { openShelf(el); if (page === 'home') show(+el.dataset.i, true) }
       else location.href = BOOKS[+el.dataset.i].href;
     });
-    el.addEventListener('focus', () => { openShelf(el); if (page === 'home') show(+el.dataset.i, true) });
+    el.addEventListener('focus', () => { if (!el.matches(':focus-visible')) return; openShelf(el); if (page === 'home') show(+el.dataset.i, true) });   // keyboard only: a tap focuses too
   });
   const shelf = $('.shelf');
   if (shelf) shelf.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') openShelf(null) });

@@ -148,7 +148,7 @@ def head(title, desc, root, extra="", img="wilson-cowan"):
 def topbar(root, sub_left, sub_right):
     return f"""<header class="top">
   <div class="topbar">
-    <a class="word" href="{root}">NLD-COMPUTATIONAL-NEUROSCIENCE <b>&middot; BOOKS</b></a>
+    <a class="word" href="{root}"><span class="wl">NLD-COMPUTATIONAL-NEUROSCIENCE</span><span class="ws">NLD &middot; BOOKS</span> <b>&middot; BOOKS</b></a>
     <nav class="topnav mono" aria-label="Site">
       <a href="{root}#catalogue">[ B ]ooks</a><a class="opt" href="{root}#about">[ A ]bout</a>
       <a href="{PYX}" target="_blank" rel="noopener">pyauto-xpp &#8599;</a>
@@ -206,7 +206,7 @@ def index():
     {slots}
   </div>
   <div class="cap mono">
-    <span><span aria-hidden="true">[&#9656;]</span> <span class="nm">{e(b0["title"])}</span><span class="count">1 of {len(BOOKS)}</span></span>
+    <span class="capname"><span aria-hidden="true">[&#9656;]</span> <span class="nm">{e(b0["title"])}</span> <span class="count">1 of {len(BOOKS)}</span></span>
     <span class="acts"><a href="#" data-step="-1" aria-label="Previous book">[&larr;]</a><a href="#" data-step="1" aria-label="Next book">[&rarr;]</a>
       <a class="open read-pulse" href="{b0["read"]}" target="_blank" rel="noopener">Open book [+]</a><a class="det" href="{href(b0, root)}">View details [+]</a></span>
   </div>
@@ -215,7 +215,7 @@ def index():
 <section class="cat" id="catalogue" aria-labelledby="h-cat">
   <div class="head mono"><span class="lbl" id="h-cat">[ Full catalogue ]</span><span class="lbl">[ {len(BOOKS)} books ]</span></div>
   <div class="shelf">{"".join(shelf)}{ghosts}</div>
-  <div class="shelf-cap mono"><span class="lbl">Point at a spine to take the book out</span><span class="lbl">More to come</span></div>
+  <div class="shelf-cap mono"><span class="lbl"><span class="hov">Point at a spine to take the book out</span><span class="tch">Tap a spine to take the book out; tap again to open it</span></span><span class="lbl">More to come</span></div>
 </section>
 
 <section class="about" id="about" aria-labelledby="h-about">
@@ -299,7 +299,7 @@ def book_page(i, b):
     body = f"""{head(f'{b["title"]} — {TITLE}', b["subtitle"], root, img=b["slug"])}
 <body class="book-page themed light" data-page="book" data-cur="{i}" data-root="{root}" style="{light_style(b, root)}">
 {MARK}
-{topbar(root, '<span class="lbl">[ ' + ('Online' if b["status"] == "online" else 'In preparation') + ' ]</span>', f'<a class="lbl" href="{root}">&larr; [Esc] to home</a>')}
+{topbar(root, '<span class="lbl">[ ' + ('Online' if b["status"] == "online" else 'In preparation') + ' ]</span>', f'<a class="lbl home" href="{root}">&larr; <span class="wl">[Esc] to home</span><span class="ws">Home</span></a>')}
 <main>
 <div class="stage-wrap">{ticker(root, i)}</div>
 <div class="bp">
