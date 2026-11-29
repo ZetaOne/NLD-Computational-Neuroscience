@@ -9,9 +9,8 @@ BOOKS = [
         "title": "Wilson–Cowan: Populations of Neurons",
         "cover_title": ["Wilson–Cowan", "Populations of Neurons"],
         "spine": "Wilson–Cowan",
-        "subtitle": "From spiking networks to activity equations and beyond mean field: a guided reading of "
-                    "Chow & Karimipanah (2020)",
-        "after": "after Chow & Karimipanah (2020) and Wilson & Cowan (1972)",
+        "subtitle": "Neuronal population dynamics from single neurons to the stochastic cortex",
+        "after": "after Chow & Karimipanah (2020), Wilson & Cowan (1972, 1973) and Cowan, Neuman & van Drongelen (2016)",
         "status": "online",
         "blurb": [
             "How do billions of spiking neurons add up to something a few equations can describe? Wilson and "
@@ -20,7 +19,9 @@ BOOKS = [
             "Karimipanah's review, <i>Before and beyond the Wilson–Cowan equations</i>, from why populations and "
             "where the sigmoid comes from, through the E–I phase plane, oscillations, multistability, neural "
             "fields and hallucination patterns, to spiking mean fields, finite-size fluctuations and path "
-            "integrals.",
+            "integrals. A primer and a chapter on single neurons open the book, and a final part, the stochastic "
+            "cortex, follows Cowan, Neuman and van Drongelen (2016): master equations, the system-size expansion, "
+            "avalanches and directed percolation, and modelling cortical data.",
             "Every simulation is computed by XPPAUT through pyauto-xpp, and the code behind each figure is one "
             "click away. Each chapter has a slide deck, and the study kit has XPP files and notebooks to run.",
         ],
@@ -28,19 +29,13 @@ BOOKS = [
         "read": "https://zetaone.github.io/Wilson-Cowan-Notebook/wilson-cowan.html",
         "pdf": "https://zetaone.github.io/Wilson-Cowan-Notebook/wilson-cowan.pdf",
         "repo": "https://github.com/ZetaOne/Wilson-Cowan-Notebook",
-        "stats": {"chapters": 16, "appendices": 3, "pages": 105, "decks": 16},
+        "stats": {"chapters": 23, "appendices": 3, "pages": 143, "decks": 23},
         "parts": [
-            ("From Spikes to Populations", ["Why Populations?", "One Population", "Where the Sigmoid Comes From"]),
-            ("The Wilson–Cowan Equations", ["Deriving the Equations", "The E–I Phase Plane", "Oscillations",
-                                            "Multistability and Two-Parameter Maps", "Neural Fields",
-                                            "Patterns and Hallucinations"]),
-            ("Before and Around Wilson–Cowan", ["Before Wilson and Cowan", "Short-Term Memory Models",
-                                                "When Rate Models Fail"]),
-            ("Beyond Mean Field", ["Mean Field Theory for Spiking Networks", "Fluctuations and Finite Size",
-                                   "Effective Action and Path Integrals", "What It Means and What Came Next"]),
+            ("Before We Start", []), ("From Spikes to Populations", []), ("The Wilson–Cowan Equations", []),
+            ("Before and Around Wilson–Cowan", []), ("Beyond Mean Field", []), ("The Stochastic Cortex", []),
         ],
         "appendices": ["Mathematical Toolkit", "The Code", "Notation and Reading List"],
-        "first_chapter": 1,
+        "first_chapter": 0,
         # cloth, ink (foil), page tint, fg; paper/text/accent: the light book page (dark text on a wash of the stage)
         "colors": {"cloth": "#33402a", "ink": "#e2a75f", "tint": "#1b2016", "fg": "#efd9b4",
                    "paper": "#f1eedf", "text": "#1f2818", "accent": "#7d5321"},
