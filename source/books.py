@@ -98,10 +98,10 @@ BOOKS = [
             "Every picture comes first; every simulation is computed with XPPAUT through pyauto-xpp or with "
             "short NumPy/Numba programs, and the code is one click away.",
         ],
-        "site": "https://zetaone.github.io/Statistical-Mechanics-of-Neurons/",
-        "read": "https://zetaone.github.io/Statistical-Mechanics-of-Neurons/statmech-neuro.html",
-        "pdf": "https://zetaone.github.io/Statistical-Mechanics-of-Neurons/statmech-neuro.pdf",
-        "repo": "https://github.com/ZetaOne/Statistical-Mechanics-of-Neurons",
+        "site": "https://zetaone.github.io/Statistical-Mechanics-of-Neuronal-Dynamics/",
+        "read": "https://zetaone.github.io/Statistical-Mechanics-of-Neuronal-Dynamics/statmech-neuro.html",
+        "pdf": "https://zetaone.github.io/Statistical-Mechanics-of-Neuronal-Dynamics/statmech-neuro.pdf",
+        "repo": "https://github.com/ZetaOne/Statistical-Mechanics-of-Neuronal-Dynamics",
         "stats": {"chapters": 15, "appendices": 3, "pages": 91, "decks": 15},
         "parts": [
             ("Statistical Mechanics in Brief", ["A Statistical Mechanics Primer"]),
