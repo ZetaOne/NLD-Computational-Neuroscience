@@ -85,9 +85,9 @@ BOOKS = [
     },
     {
         "slug": "statmech",
-        "title": "Statistical-Mechanics-of-Neurons",
-        "cover_title": ["Statistical-Mechanics-of-Neurons"],
-        "spine": "Statistical-Mechanics-of-Neurons",
+        "title": "Statistical Mechanics of Neuronal Dynamics",
+        "cover_title": ["Statistical Mechanics", "of Neuronal Dynamics"],
+        "spine": "Statistical Mechanics of Neuronal Dynamics",
         "subtitle": "Many neurons, few laws: from the Boltzmann distribution to criticality in cortex",
         "after": "a companion to the Wilson–Cowan book",
         "status": "online",
